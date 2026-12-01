@@ -10,7 +10,7 @@ function harness(cookie) {
   const config = source.slice(source.indexOf('const SUPABASE_AUTH_URL'), source.indexOf('// ─── Estado interno'));
   const session = source.slice(source.indexOf('const AUTH_COOKIE_NAME'), source.indexOf('// ─── Utilitários'));
   const context = vm.createContext({ document, URL, TextEncoder, TextDecoder, Uint8Array, atob, btoa, Date, Map,
-    location: { protocol: 'https:', hostname: 'nuvem.anitsu.moe' },
+    location: { protocol: 'https:', hostname: 'nuvem.twicestans.moe' },
     SESSION_COOKIE_DAYS: 30, SESSION_REFRESH_TIMEOUT_MS: 12000,
     sessionRefreshPromise: null, sessionRefreshing: false,
     log(message) { logs.push(message); }, clearApiCache() {}, updateSessionIndicator() {},
@@ -36,12 +36,13 @@ test('refresh uses current server and persists rotated token', async () => {
   const promise = h.auth.refreshSession();
   assert.equal(h.requests.length, 1);
   const request = h.requests[0];
-  assert.equal(request.url, 'https://auth.anitsu.moe/auth/v1/token?grant_type=refresh_token');
+  assert.equal(request.url, 'https://auth.twicestans.moe/auth/v1/token?grant_type=refresh_token');
   assert.equal(JSON.parse(request.data).refresh_token, data.refresh_token);
   const publicKey = JSON.parse(Buffer.from(request.headers.apikey.split('.')[1], 'base64url'));
   assert.equal(publicKey.role, 'anon');
   request.onload({ status: 200, responseText: JSON.stringify({ ...data, refresh_token: 'rotated-token' }) });
   assert.equal(await promise, true);
+  assert.match(h.document.cookie, /; domain=\.twicestans\.moe(?:;|$)/);
   assert.equal(h.auth.getAuthData().refresh_token, 'rotated-token');
 });
 test('missing cookies do not start a refresh request', async () => {

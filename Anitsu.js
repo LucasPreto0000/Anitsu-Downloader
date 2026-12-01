@@ -2,20 +2,20 @@
 // @name         Anitsu Downloader1
 // @name:pt-BR   Anitsu Downloader1
 // @namespace    https://nuvem.anitsu.moe/
-// @version      1.6.10
-// @description  Download em massa para o Anitsu Cloud (nuvem.anitsu.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
-// @description:pt-BR  Download em massa para o Anitsu Cloud (nuvem.anitsu.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
+// @version      1.6.11
+// @description  Download em massa para o Anitsu Cloud (nuvem.twicestans.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
+// @description:pt-BR  Download em massa para o Anitsu Cloud (nuvem.twicestans.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
 // @author       TheCyBee & Saitama
-// @match        https://nuvem.anitsu.moe/*
+// @match        https://nuvem.twicestans.moe/*
 // @grant        GM_addStyle
 // @grant        GM_download
 // @grant        GM_xmlhttpRequest
 // @connect      127.0.0.1
-// @connect      auth.anitsu.moe
+// @connect      auth.twicestans.moe
 // @connect      graphql.anilist.co
 // @run-at       document-idle
 // @license      MIT
-// @icon         https://nuvem.anitsu.moe/favicon.ico
+// @icon         https://nuvem.twicestans.moe/favicon.ico
 // @downloadURL https://raw.githubusercontent.com/LucasPreto0000/Anitsu-Downloader/main/Anitsu.js
 // @updateURL https://raw.githubusercontent.com/LucasPreto0000/Anitsu-Downloader/main/Anitsu.js
 // ==/UserScript==
@@ -37,7 +37,7 @@
 const CONCURRENCY = 2;
 const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 2000;
-const BASE_URL = 'https://nuvem.anitsu.moe';
+const BASE_URL = 'https://nuvem.twicestans.moe';
 const API_TIMEOUT_MS = 15000;
 const API_CACHE_MS = 45000;
 const CRAWL_CONCURRENCY = Math.min(12, Math.max(4, navigator.hardwareConcurrency || 6));
@@ -77,7 +77,7 @@ const ABDM_SEND_RETRY_DELAY_MS = 1200;
 // (fetch() não funciona — Supabase retorna ACAO: * incompatível com credentials: include)
 // Anon key: chave pública do site, igual para todos; não é uma credencial pessoal.
 // Para obter nova: DevTools → Network → login Discord → POST /auth/v1/token?grant_type=pkce → header apikey
-const SUPABASE_AUTH_URL = 'https://auth.anitsu.moe';
+const SUPABASE_AUTH_URL = 'https://auth.twicestans.moe';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzkxNzMwNDI5LCJleHAiOjE5NDk0MTA0Mjl9.vVKdnGvA4q4lZyZlLzQeO7qjc3J8kUlfnEke495fgjU';
 
 // ─── Estado interno ───────────────────────────────────────────────────────────
@@ -204,7 +204,7 @@ function writeAuthData(data) {
   for (let i = 0; i < encoded.length; i += 3400) { chunks.push(encoded.slice(i, i + 3400)); }
   const expires = new Date(Date.now() + SESSION_COOKIE_DAYS * 24 * 60 * 60 * 1000).toUTCString();
   const secureFlag = location.protocol === 'https:' ? '; Secure' : '';
-  const sharedDomain = /(^|\.)anitsu\.moe$/i.test(location.hostname) ? '; domain=.anitsu.moe' : '';
+  const sharedDomain = /(^|\.)twicestans\.moe$/i.test(location.hostname) ? '; domain=.twicestans.moe' : '';
   const maxAge = SESSION_COOKIE_DAYS * 24 * 60 * 60;
   const flags = '; path=/; expires=' + expires + '; Max-Age=' + maxAge +
     sharedDomain + '; SameSite=Lax' + secureFlag;

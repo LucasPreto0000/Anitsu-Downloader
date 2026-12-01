@@ -1,8 +1,8 @@
 # Anitsu Downloader
 
-Userscript para o [Anitsu Cloud](https://nuvem.anitsu.moe/) com seleção de arquivos, download em massa, integração com gerenciadores e capas de animes nas pastas.
+Userscript para o [Anitsu Cloud](https://nuvem.twicestans.moe/) com seleção de arquivos, download em massa, integração com gerenciadores e capas de animes nas pastas.
 
-**Versão recomendada: 1.6.10.** [Baixar Anitsu-1.6.10.user.js](https://github.com/LucasPreto0000/Anitsu-Downloader/releases/download/v1.6.10/Anitsu-1.6.10.user.js) · [Releases](https://github.com/LucasPreto0000/Anitsu-Downloader/releases) · [Histórico de mudanças](CHANGELOG.md)
+**Versão recomendada: 1.6.11.** [Baixar Anitsu-1.6.11.user.js](https://github.com/LucasPreto0000/Anitsu-Downloader/releases/download/v1.6.11/Anitsu-1.6.11.user.js) · [Releases](https://github.com/LucasPreto0000/Anitsu-Downloader/releases) · [Histórico de mudanças](CHANGELOG.md)
 
 ## O que a versão atual oferece
 
@@ -18,8 +18,8 @@ Userscript para o [Anitsu Cloud](https://nuvem.anitsu.moe/) com seleção de arq
 ## Instalação
 
 1. Instale o [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) ou outro gerenciador compatível com as APIs GM usadas no script.
-2. Instale [Anitsu-1.6.10.user.js](https://github.com/LucasPreto0000/Anitsu-Downloader/releases/download/v1.6.10/Anitsu-1.6.10.user.js) no Tampermonkey. Para substituir a versão anterior, confirme a atualização ou desative/remova a cópia antiga; mantenha apenas uma ativa.
-3. Abra o Anitsu Cloud, entre normalmente e navegue até uma pasta.
+2. Instale [Anitsu-1.6.11.user.js](https://github.com/LucasPreto0000/Anitsu-Downloader/releases/download/v1.6.11/Anitsu-1.6.11.user.js) no Tampermonkey. Para substituir a versão anterior, confirme a atualização ou desative/remova a cópia antiga; mantenha apenas uma ativa.
+3. Abra o Anitsu Cloud, entre pelo [site principal](https://www.twicestans.moe/) e navegue até uma pasta.
 4. Use Carregar quando necessário, escolha os arquivos e clique em Baixar.
 
 Mantenha apenas uma versão do Anitsu Downloader ativa para evitar painéis e operações duplicados.
@@ -36,7 +36,7 @@ As capas dependem dos resultados e da disponibilidade do AniList. Quando a corre
 
 ## Versões e variantes
 
-Este repositório preserva **21 arquivos versionados**, distribuídos por **17 números de versão**, de 1.5.0 a 1.6.10. As Releases disponíveis são 1.6.8, 1.6.9 e 1.6.10; as anteriores permanecem na pasta de histórico. Cada atualização futura deve incrementar a versão e criar sua própria Release, com um arquivo Anitsu-VERSÃO.user.js, sem substituir versões anteriores.
+Este repositório preserva **22 arquivos versionados**, distribuídos por **18 números de versão**, de 1.5.0 a 1.6.11. As Releases vão de 1.6.8 a 1.6.11. As versões anteriores permanecem na pasta de histórico.
 
 - [versions/](versions/) contém os arquivos históricos.
 - [CHANGELOG.md](CHANGELOG.md) explica o que cada versão acrescentou e descreve as variantes.
