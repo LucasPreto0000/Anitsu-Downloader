@@ -2,9 +2,16 @@
 
 Acervo publicado em 2 de outubro de 2026. As datas locais não foram usadas como datas oficiais de lançamento. As descrições abaixo foram reconstruídas a partir da comparação dos arquivos disponíveis. Versões históricas podem conter limitações já corrigidas em versões posteriores.
 
-A versão recomendada é **1.6.11**. Cada nova atualização recebe sua própria versão e Release. Variantes históricas com o mesmo número foram preservadas com sufixos; seus números internos `@version` não foram alterados.
+A versão recomendada é **1.6.12**. Cada nova atualização recebe sua própria versão e Release. Variantes históricas com o mesmo número foram preservadas com sufixos; seus números internos `@version` não foram alterados.
 
-## 1.6.11 — recomendada
+## 1.6.12 — recomendada
+
+- O ícone do painel alterna o tema claro e escuro da galeria, inclusive com o painel minimizado.
+- A preferência é salva no navegador e reaplicada ao recarregar a página.
+
+Arquivo: [Anitsu-1.6.12.user.js](versions/1.6.12/Anitsu-1.6.12.user.js).
+
+## 1.6.11
 
 - Atualiza o painel e os downloads para nuvem.twicestans.moe.
 - Atualiza a renovação de sessão para auth.twicestans.moe e grava o cookie no domínio compartilhado .twicestans.moe.

@@ -2,7 +2,7 @@
 // @name         Anitsu Downloader1
 // @name:pt-BR   Anitsu Downloader1
 // @namespace    https://nuvem.anitsu.moe/
-// @version      1.6.11
+// @version      1.6.12
 // @description  Download em massa para o Anitsu Cloud (nuvem.twicestans.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
 // @description:pt-BR  Download em massa para o Anitsu Cloud (nuvem.twicestans.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
 // @author       TheCyBee & Saitama
@@ -67,6 +67,7 @@ const ABDM_FOLDER_KEY = 'anu-abdm-folder';
 const EXT_FILTER_KEY = 'anu-ext-filter';
 const DOWNLOADER_MODE_KEY = 'anu-downloader-mode';
 const PANEL_STATE_KEY = 'anu-panel-state';
+const GALLERY_THEME_KEY = 'anu-gallery-dark';
 const CONSOLE_HIDDEN_KEY = 'anu-console-hidden';
 const ABDM_SEND_RETRIES = 3;
 const ABDM_SEND_RETRY_DELAY_MS = 1200;
@@ -1326,10 +1327,13 @@ GM_addStyle(
   '#anu-header h3 .anu-logo-text{background:linear-gradient(135deg,' + C.accent + ',' + C.purple + ');' +
   '-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}' +
   '#anu-header h3 .anu-logo-icon{display:flex;align-items:center;justify-content:center;' +
-  'width:30px;height:30px;border-radius:10px;font-size:15px;line-height:1;' +
+  'width:30px;height:30px;padding:0;cursor:pointer;border-radius:10px;font-size:15px;line-height:1;' +
   'background:linear-gradient(135deg,rgba(130,148,255,.25),rgba(182,156,255,.18));' +
   'border:1px solid rgba(190,201,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 16px rgba(92,102,220,.16);}' +
   '#anu-header h3 .anu-logo-icon svg{color:' + C.accent + ';}' +
+  '#anu-theme-toggle:focus-visible{outline:2px solid ' + C.accent + ';outline-offset:2px;}' +
+  '#anu-header h3 #anu-theme-toggle:hover,#anu-header h3 #anu-theme-toggle[aria-pressed="true"]{' +
+  'border-color:' + C.accent + ';}' +
 
   // Session badge
   '#anu-session{display:flex;align-items:center;gap:6px;font-size:11px;padding:5px 12px;' +
@@ -1792,7 +1796,7 @@ panel.id = 'anu-panel';
 panel.innerHTML =
   '<div id="anu-header">' +
     '<h3>' +
-      '<span class="anu-logo-icon">🎌</span>' +
+      '<button type="button" id="anu-theme-toggle" class="anu-logo-icon" aria-label="Modo escuro da galeria" aria-pressed="false" title="Ativar modo escuro da galeria">🎌</button>' +
       '<span class="anu-logo-text">Anitsu Downloader</span>' +
     '</h3>' +
     '<button id="anu-session" class="ok" data-tip="Clique para renovar a sessão" title="Status da sessão"><span class="anu-ic">' + ICON.pulse + '</span><span id="anu-session-txt">sessão ok</span></button>' +
@@ -1881,6 +1885,69 @@ panel.innerHTML =
   '</div>';
 
 document.body.appendChild(panel);
+
+// O tema da galeria usa os seletores do site e acompanha a navegação entre pastas.
+GM_addStyle(`
+  :root.anu-gallery-dark {
+    color-scheme: dark;
+    --paper: #151018;
+    --paper-2: #271c2b;
+    --ink: #f5eaf3;
+    --ink-soft: #c6afc0;
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: #211825;
+    --card-foreground: var(--ink);
+    --popover: var(--card);
+    --popover-foreground: var(--ink);
+    --muted: var(--paper-2);
+    --muted-foreground: var(--ink-soft);
+    --border: #59435c;
+    --input: #624a65;
+    --secondary: var(--paper-2);
+    --secondary-foreground: var(--ink);
+    --accent: #39253d;
+    --accent-foreground: var(--ink);
+  }
+  .anu-gallery-dark :is(.ts-back, .ts-search__input, .ts-results, .ts-toggle,
+    .ts-table-wrap, .ts-chip:not(.ts-chip--pink, .ts-chip--apricot),
+    .ts-pillbtn:not(.is-on, .is-some), .ts-iconbtn:not(:hover),
+    .ts-check:not(.is-on, .is-some)) {
+    background-color: var(--card);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .anu-gallery-dark :is(.ts-card, .ts-icon, .ts-crumb, .ts-pillbtn.is-on,
+    .ts-pillbtn.is-some, .ts-chip--apricot) {
+    background-color: var(--card);
+    color: var(--ink);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .anu-gallery-dark .ts-card--folder::before { box-shadow: 0 0 0 1px var(--border); }
+  .anu-gallery-dark :is(.ts-table th, .ts-crumb--current, .ts-pillbtn.is-on) {
+    background-color: var(--paper-2);
+  }
+  .anu-gallery-dark :is(.ts-table tbody tr:hover, .ts-card:hover, .ts-crumb:hover) {
+    background-color: var(--accent);
+  }
+  .anu-gallery-dark .ts-search__input::placeholder { color: var(--ink-soft); }
+  .anu-gallery-dark .ts-search__input:focus {
+    box-shadow: 0 0 0 2px var(--magenta);
+  }
+`);
+
+const galleryThemeToggle = G('anu-theme-toggle');
+function applyGalleryTheme(dark) {
+  document.documentElement.classList.toggle('anu-gallery-dark', dark);
+  galleryThemeToggle.setAttribute('aria-pressed', String(dark));
+  galleryThemeToggle.title = dark ? 'Voltar ao tema claro da galeria' : 'Ativar modo escuro da galeria';
+}
+
+applyGalleryTheme(readJsonStorage(GALLERY_THEME_KEY, false) === true);
+galleryThemeToggle.onclick = function() {
+  const dark = galleryThemeToggle.getAttribute('aria-pressed') !== 'true';
+  applyGalleryTheme(dark);
+  writeJsonStorage(GALLERY_THEME_KEY, dark);
+};
 
 requestAnimationFrame(function() {
   requestAnimationFrame(function() { panel.classList.add('anu-mounted'); });
