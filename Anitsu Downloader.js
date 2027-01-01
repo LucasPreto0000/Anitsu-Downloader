@@ -2,7 +2,7 @@
 // @name         Anitsu Downloader1
 // @name:pt-BR   Anitsu Downloader1
 // @namespace    https://nuvem.anitsu.moe/
-// @version      1.6.14
+// @version      1.6.15
 // @description  Download em massa para o Anitsu Cloud (nuvem.twicestans.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
 // @description:pt-BR  Download em massa para o Anitsu Cloud (nuvem.twicestans.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
 // @author       TheCyBee & Saitama
@@ -1283,7 +1283,7 @@ const C = {
 };
 
 // ─── Estilos — UI Premium ─────────────────────────────────────────────────────
-GM_addStyle(
+const panelStyle = GM_addStyle(
   // Font import
   '@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");' +
   '@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");' +
@@ -1887,7 +1887,7 @@ panel.innerHTML =
 document.body.appendChild(panel);
 
 // O tema da galeria usa os seletores do site e acompanha a navegação entre pastas.
-GM_addStyle(`
+const galleryStyle = GM_addStyle(`
   :root.anu-gallery-dark {
     color-scheme: dark;
     --paper: #151018;
@@ -1953,7 +1953,9 @@ requestAnimationFrame(function() {
   requestAnimationFrame(function() { panel.classList.add('anu-mounted'); });
 });
 
-function G(id) { return document.getElementById(id); }
+// A galeria pode remover o painel enquanto uma pasta está carregando.
+// Mantenha as referências no próprio painel durante a remontagem.
+function G(id) { return panel.querySelector('#' + id); }
 const listEl = G('anu-list');
 const logEl = G('anu-log');
 const extEl = G('anu-ext');
@@ -3207,11 +3209,17 @@ function observeBreadcrumb() {
   navObserver.observe(nav, { childList: true, characterData: true, subtree: true });
   syncFolderNavigation();
 }
-// O observador amplo só reconecta quando o breadcrumb é substituído pela SPA.
+// A galeria pode recriar o body inteiro. Reutilize o painel e seus eventos.
 const breadcrumbMountObserver = new MutationObserver(function() {
+  if (document.body && !panel.isConnected) { document.body.appendChild(panel); }
+  if (document.head) {
+    for (const style of [panelStyle, galleryStyle]) {
+      if (style && style.isConnected === false) { document.head.appendChild(style); }
+    }
+  }
   if (!observedBreadcrumb || !observedBreadcrumb.isConnected) { observeBreadcrumb(); }
 });
-breadcrumbMountObserver.observe(document.body, { childList: true, subtree: true });
+breadcrumbMountObserver.observe(document.documentElement, { childList: true, subtree: true });
 observeBreadcrumb();
 log('Detecção automática ativa. Navegue por qualquer pasta para carregar automaticamente.', 'linf');
 

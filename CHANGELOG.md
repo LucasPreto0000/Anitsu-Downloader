@@ -2,9 +2,15 @@
 
 Acervo publicado em 2 de outubro de 2026. As datas locais não foram usadas como datas oficiais de lançamento. As descrições abaixo foram reconstruídas a partir da comparação dos arquivos disponíveis. Versões históricas podem conter limitações já corrigidas em versões posteriores.
 
-A versão recomendada é **1.6.14**. Cada nova atualização recebe sua própria versão e Release. Variantes históricas com o mesmo número foram preservadas com sufixos; seus números internos `@version` não foram alterados.
+A versão recomendada é **1.6.15**. Cada nova atualização recebe sua própria versão e Release. Variantes históricas com o mesmo número foram preservadas com sufixos; seus números internos `@version` não foram alterados.
 
-## 1.6.14 — recomendada
+## 1.6.15 — recomendada
+
+Restaura o painel quando a galeria recria a página. Corrige erros no carregamento de pastas e na atualização do indicador de sessão durante a abertura. O ícone continua alternando o tema da galeria.
+
+[Anitsu-1.6.15.user.js](versions/1.6.15/Anitsu-1.6.15.user.js)
+
+## 1.6.14
 
 Reverte as alterações da 1.6.13 e restaura o comportamento da 1.6.12, incluindo o botão de tema no ícone do painel.
 
