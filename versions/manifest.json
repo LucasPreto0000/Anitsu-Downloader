@@ -1,5 +1,5 @@
 {
-  "recommended": "1.6.15",
+  "recommended": "1.6.16",
   "publishedAt": "2026-10-02",
   "description": "Arquivos históricos preservados byte a byte. publishedAt é a data desta publicação do acervo, não a data original de lançamento.",
   "entries": [
@@ -183,6 +183,13 @@
       "variant": "principal",
       "file": "versions/1.6.15/Anitsu-1.6.15.user.js",
       "sha256": "7f59ccbf4a513f9085a33a903fac8c0a9dbf78aa7c535aef40c2c5ec53d11f6e",
+      "sourceName": "Anitsu.js"
+    },
+    {
+      "version": "1.6.16",
+      "variant": "principal",
+      "file": "versions/1.6.16/Anitsu-1.6.16.user.js",
+      "sha256": "0487df1a9e36ea4ee407bddfbf457e5d0ab03e779e9cb6062a7d92980a1bf97b",
       "sourceName": "Anitsu.js"
     }
   ]
