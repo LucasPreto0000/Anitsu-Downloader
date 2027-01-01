@@ -2,9 +2,15 @@
 
 Acervo publicado em 2 de outubro de 2026. As datas locais não foram usadas como datas oficiais de lançamento. As descrições abaixo foram reconstruídas a partir da comparação dos arquivos disponíveis. Versões históricas podem conter limitações já corrigidas em versões posteriores.
 
-A versão recomendada é **1.6.16**. Cada nova atualização recebe sua própria versão e Release. Variantes históricas com o mesmo número foram preservadas com sufixos; seus números internos `@version` não foram alterados.
+A versão recomendada é **1.6.17**. Cada nova atualização recebe sua própria versão e Release. Variantes históricas com o mesmo número foram preservadas com sufixos; seus números internos `@version` não foram alterados.
 
-## 1.6.16 — recomendada
+## 1.6.17 — recomendada
+
+Restaura as dimensões do painel da 1.6.12 no desktop. Reaplica o tema escolhido quando a galeria troca as classes da página ao abrir.
+
+[Anitsu-1.6.17.user.js](versions/1.6.17/Anitsu-1.6.17.user.js)
+
+## 1.6.16
 
 O painel volta a usar 500 px quando há espaço. Os botões, campos do ABDM e dicas se ajustam em janelas estreitas para evitar a rolagem horizontal.
 

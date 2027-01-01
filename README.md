@@ -2,7 +2,7 @@
 
 Userscript para o [Anitsu Cloud](https://nuvem.twicestans.moe/) com seleção de arquivos, download em massa, integração com gerenciadores e capas de animes nas pastas.
 
-**Versão recomendada: 1.6.16.** [Baixar Anitsu-1.6.16.user.js](https://github.com/LucasPreto0000/Anitsu-Downloader/releases/download/v1.6.16/Anitsu-1.6.16.user.js) · [Releases](https://github.com/LucasPreto0000/Anitsu-Downloader/releases) · [Histórico de mudanças](CHANGELOG.md)
+**Versão recomendada: 1.6.17.** [Baixar Anitsu-1.6.17.user.js](https://github.com/LucasPreto0000/Anitsu-Downloader/releases/download/v1.6.17/Anitsu-1.6.17.user.js) · [Releases](https://github.com/LucasPreto0000/Anitsu-Downloader/releases) · [Histórico de mudanças](CHANGELOG.md)
 
 ## O que a versão atual oferece
 
@@ -18,7 +18,7 @@ Userscript para o [Anitsu Cloud](https://nuvem.twicestans.moe/) com seleção de
 ## Instalação
 
 1. Instale o [Tampermonkey](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) ou outro gerenciador compatível com as APIs GM usadas no script.
-2. Instale [Anitsu-1.6.16.user.js](https://github.com/LucasPreto0000/Anitsu-Downloader/releases/download/v1.6.16/Anitsu-1.6.16.user.js) no Tampermonkey. Para substituir a versão anterior, confirme a atualização ou desative/remova a cópia antiga; mantenha apenas uma ativa.
+2. Instale [Anitsu-1.6.17.user.js](https://github.com/LucasPreto0000/Anitsu-Downloader/releases/download/v1.6.17/Anitsu-1.6.17.user.js) no Tampermonkey. Para substituir a versão anterior, confirme a atualização ou desative/remova a cópia antiga; mantenha apenas uma ativa.
 3. Abra o Anitsu Cloud, entre pelo [site principal](https://www.twicestans.moe/) e navegue até uma pasta.
 4. Use Carregar quando necessário, escolha os arquivos e clique em Baixar.
 
@@ -38,7 +38,7 @@ As capas dependem dos resultados e da disponibilidade do AniList. Quando a corre
 
 ## Versões e variantes
 
-Este repositório preserva **27 arquivos versionados**, distribuídos por **23 números de versão**, de 1.5.0 a 1.6.16. As Releases vão de 1.6.8 a 1.6.16. As versões anteriores permanecem na pasta de histórico.
+Este repositório preserva **28 arquivos versionados**, distribuídos por **24 números de versão**, de 1.5.0 a 1.6.17. As Releases vão de 1.6.8 a 1.6.17. As versões anteriores permanecem na pasta de histórico.
 
 - [versions/](versions/) contém os arquivos históricos.
 - [CHANGELOG.md](CHANGELOG.md) explica o que cada versão acrescentou e descreve as variantes.
