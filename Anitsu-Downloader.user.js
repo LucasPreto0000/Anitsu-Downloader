@@ -2,7 +2,7 @@
 // @name         Anitsu Downloader1
 // @name:pt-BR   Anitsu Downloader1
 // @namespace    https://nuvem.anitsu.moe/
-// @version      1.6.17
+// @version      1.6.18
 // @description  Download em massa para o Anitsu Cloud (nuvem.twicestans.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
 // @description:pt-BR  Download em massa para o Anitsu Cloud (nuvem.twicestans.moe). Painel flutuante com seleção de arquivos, download direto ou via AB Download Manager, renovação automática de sessão, modo recursivo para baixar pastas inteiras e preview automático da capa do anime (via AniList).
 // @author       TheCyBee & Saitama
@@ -1951,15 +1951,6 @@ function applyGalleryTheme(dark) {
 }
 
 applyGalleryTheme(readJsonStorage(GALLERY_THEME_KEY, false) === true);
-// A galeria substitui as classes do HTML durante a inicialização.
-const galleryThemeObserver = new MutationObserver(function() {
-  const dark = galleryThemeToggle.getAttribute('aria-pressed') === 'true';
-  if (document.documentElement.classList.contains('anu-gallery-dark') !== dark) {
-    document.documentElement.classList.toggle('anu-gallery-dark', dark);
-  }
-});
-galleryThemeObserver.observe(document.documentElement, { attributeFilter: ['class'] });
-
 galleryThemeToggle.onclick = function() {
   const dark = galleryThemeToggle.getAttribute('aria-pressed') !== 'true';
   applyGalleryTheme(dark);
